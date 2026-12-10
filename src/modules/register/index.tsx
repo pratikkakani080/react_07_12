@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import Button from "../../component/button";
 import LabelledInput from "../../component/input";
+import { toLocalStore } from "../../utils";
 
 const inputs = [
   {
@@ -35,7 +36,30 @@ const inputs = [
   },
 ];
 
+const INITUSER = {
+  fName: "",
+  lName: "",
+  email: "",
+  password: "",
+  confirmPassword: "",
+  option1: false,
+  option2: false,
+};
+
 function Register() {
+  const [userInfo, setuserInfo] = useState(INITUSER);
+  console.log(userInfo);
+
+  const handleChange = (e) => {
+    const { type, name, value, checked } = e.target;
+    setuserInfo({ ...userInfo, [name]: type === "checkbox" ? checked : value });
+  };
+
+  const handleClick = () => {
+    toLocalStore("users", userInfo);
+    setuserInfo(INITUSER);
+  };
+
   return (
     <>
       {inputs
@@ -44,13 +68,11 @@ function Register() {
           return (
             <p key={el.id}>
               <LabelledInput
+                inputValue={userInfo?.[el.name]}
                 inputId={el.id}
                 inputLabel={el.label}
                 inputName={el.name}
-                inputHandleChange={(e) => {
-                  const { name, value } = e.target;
-                  console.log(name, value);
-                }}
+                inputHandleChange={handleChange}
               />
             </p>
           );
@@ -89,7 +111,8 @@ function Register() {
         id="option1"
         name="option1"
         value="Option1"
-        onChange={(e) => console.log(e.target.name, e.target.checked)}
+        onChange={handleChange}
+        checked={userInfo.option1}
       />
       <label htmlFor="option1">Option 1</label>
       <br />
@@ -99,12 +122,13 @@ function Register() {
         id="option2"
         name="option2"
         value="Option2"
-        onChange={(e) => console.log(e.target.name, e.target.checked)}
+        onChange={handleChange}
+        checked={userInfo.option2}
       />
       <label htmlFor="option2">Option 2</label>
       <br />
 
-      <Button buttonText="Submit" />
+      <Button buttonText="Submit" onButtonClick={handleClick} />
     </>
   );
 }

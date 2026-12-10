@@ -9,6 +9,7 @@ function LabelledInput({
   inputHandleChange,
   inputHandleKeyDown,
   inputHandleKeyUp,
+  inputValue
 }) {
   const defaultId = inputLabel + "_" + inputName;
   const defaultHandler = () => {};
@@ -18,6 +19,7 @@ function LabelledInput({
         {inputLabel || "Input Label"}
       </label>
       <input
+      value={inputValue}
         type={inputType || "text"}
         id={inputId || defaultId}
         name={inputName || defaultId}

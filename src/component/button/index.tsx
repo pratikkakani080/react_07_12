@@ -1,22 +1,30 @@
-import React from 'react'
+import React from "react";
 
 interface Props {
-    buttonText?: string, buttonWidth?: number, buttonColor?: string
+  buttonText?: string;
+  buttonWidth?: number;
+  buttonColor?: string;
+  onButtonClick: () => {};
 }
 
-function Button({ buttonWidth, buttonColor, buttonText }: Props) {
-    return (
-        <button
-            style={{
-                width: `${buttonWidth || 100}px`,
-                backgroundColor: buttonColor,
-                borderRadius: '4px'
-            }}
-            onClick={() => console.log('clickd')}
-        >
-            {buttonText || 'Click me'}
-        </button>
-    )
+function Button({
+  buttonWidth,
+  buttonColor,
+  buttonText,
+  onButtonClick,
+}: Props) {
+  return (
+    <button
+      style={{
+        width: `${buttonWidth || 100}px`,
+        backgroundColor: buttonColor,
+        borderRadius: "4px",
+      }}
+      onClick={() => onButtonClick()}
+    >
+      {buttonText || "Click me"}
+    </button>
+  );
 }
 
-export default Button
+export default Button;
