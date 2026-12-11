@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import Button from "../../component/button";
 import LabelledInput from "../../component/input";
-import { toLocalStore } from "../../utils";
+import { getItemFromStore, toLocalStore } from "../../utils";
+import { toast } from "react-toastify";
 
 const inputs = [
   {
@@ -17,18 +18,21 @@ const inputs = [
     hidden: false,
   },
   {
+    type: "email",
     name: "email",
     id: "contact-email",
     label: "Email",
     hidden: false,
   },
   {
+    type: "password",
     name: "password",
     id: "password",
     label: "Password",
     hidden: false,
   },
   {
+    type: "password",
     name: "confirmPassword",
     id: "confirmPassword",
     label: "Confirm Password",
@@ -48,16 +52,59 @@ const INITUSER = {
 
 function Register() {
   const [userInfo, setuserInfo] = useState(INITUSER);
+  const [errs, setErrs] = useState({});
   console.log(userInfo);
 
   const handleChange = (e) => {
     const { type, name, value, checked } = e.target;
     setuserInfo({ ...userInfo, [name]: type === "checkbox" ? checked : value });
+    setErrs({ ...errs, [name]: "" });
+  };
+
+  const isFormValid = () => {
+    let isValid = true;
+    let errors = {};
+
+    if (!userInfo.fName || !userInfo.fName.trim()) {
+      errors.fName = "first name is mandatory";
+      isValid = false;
+    }
+    if (!userInfo.lName || !userInfo.lName.trim()) {
+      errors.lName = "last name is mandatory";
+      isValid = false;
+    }
+    if (!userInfo.email || !userInfo.email.trim()) {
+      errors.email = "email is mandatory";
+      isValid = false;
+    }
+    if (!userInfo.password || !userInfo.password.trim()) {
+      errors.password = "password is mandatory";
+      isValid = false;
+    }
+    if (!userInfo.confirmPassword || !userInfo.confirmPassword.trim()) {
+      errors.confirmPassword = "confirm password is mandatory";
+      isValid = false;
+    }
+    if (userInfo.password !== userInfo.confirmPassword) {
+      errors.confirmPassword = "password and confirm password should match";
+      isValid = false;
+    }
+
+    setErrs(errors);
+    return isValid;
   };
 
   const handleClick = () => {
-    toLocalStore("users", userInfo);
-    setuserInfo(INITUSER);
+    if (isFormValid()) {
+      const storedUsers = getItemFromStore("users");
+      // let users = [ ...storedUsers ]
+      let users = storedUsers.length > 0 ? storedUsers : [];
+      users.push(userInfo);
+      toLocalStore("users", users);
+      setuserInfo(INITUSER);
+    } else {
+      toast.error("Please fill out mandatory fields");
+    }
   };
 
   return (
@@ -68,11 +115,13 @@ function Register() {
           return (
             <p key={el.id}>
               <LabelledInput
+                inputType={el.type}
                 inputValue={userInfo?.[el.name]}
                 inputId={el.id}
                 inputLabel={el.label}
                 inputName={el.name}
                 inputHandleChange={handleChange}
+                err={errs?.[el.name]}
               />
             </p>
           );
@@ -128,6 +177,36 @@ function Register() {
       <label htmlFor="option2">Option 2</label>
       <br />
 
+      <legend>Choose a language:</legend>
+
+      <input
+        type="radio"
+        id="html"
+        name="language"
+        value="html"
+        onChange={handleChange}
+      />
+      <label htmlFor="html">HTML</label>
+
+      <input
+        type="radio"
+        id="css"
+        name="language"
+        value="css"
+        onChange={handleChange}
+      />
+      <label htmlFor="css">CSS</label>
+
+      <input
+        type="radio"
+        id="javascript"
+        name="language"
+        value="javascript"
+        onChange={handleChange}
+      />
+      <label htmlFor="javascript">JavaScript</label>
+
+      <br />
       <Button buttonText="Submit" onButtonClick={handleClick} />
     </>
   );
