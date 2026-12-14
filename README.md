@@ -20,6 +20,10 @@
 - useState - temporary data holder
 - useEffect
 - useContext
+##### react router hooks
+- useNavigate
+- useSearchParams
+- useParams
 
 # Homework
 ### Codewars practicing

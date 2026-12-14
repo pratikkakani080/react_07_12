@@ -8,6 +8,7 @@ function Header() {
         {/* <a href='/register'>to register</a> */}
         <Link to={'/'} >to Home</Link>
         <Link to={'/register'} >to Register</Link>
+        <Link to={'/blogs'} >to Blogs</Link>
     </div>
   )
 }

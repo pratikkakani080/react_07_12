@@ -13,13 +13,13 @@ function App() {
   const varr = "sdfdfgff";
   return (
     <>
-      <BrowserRouter>
-        <Header />
+      {/* <BrowserRouter> */}
+        {/* <Header /> */}
         <Routing />
         {/* <Home prop1={varr} isTrue={false} hobby={["reading"]} /> */}
         {/* <Button buttonText={"From app"} buttonColor={"pink"} /> */}
         {/* <Register /> */}
-      </BrowserRouter>
+      {/* </BrowserRouter> */}
       <ToastContainer />
     </>
   );

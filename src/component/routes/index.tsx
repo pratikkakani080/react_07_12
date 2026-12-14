@@ -1,14 +1,38 @@
 import React from "react";
-import { Route, Routes } from "react-router";
+import {
+  createBrowserRouter,
+  Route,
+  RouterProvider,
+  Routes,
+} from "react-router";
 import Home from "../../modules/home";
 import Register from "../../modules/register";
+import Blogs from "../../modules/blog";
+import Layout from "../layout";
+import BlogDetails from "../../modules/blog/blogDetails";
 
 function Routing() {
+  const router = createBrowserRouter([
+    {
+      path: "/",
+      element: <Layout />,
+      children: [
+        { path: "/", element: <Home /> },
+        { path: "/blogs", element: <Blogs /> },
+        { path: "/blogDetails/:id", element: <BlogDetails /> },
+      ],
+    },
+    { path: "/register", element: <Register /> },
+  ]);
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/register" element={<Register />} />
-    </Routes>
+    <RouterProvider router={router} />
+    // <Routes>
+    //   <Route path="/" element={<Layout />}>
+    //     <Route index element={<Home />} />
+    //     <Route path="/blogs" element={<Blogs />} />
+    //   </Route>
+    //   <Route path="/register" element={<Register />} />
+    // </Routes>
   );
 }
 
