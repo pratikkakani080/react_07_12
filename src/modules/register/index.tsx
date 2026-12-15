@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "../../component/button";
 import LabelledInput from "../../component/input";
 import { getItemFromStore, toLocalStore } from "../../utils";
 import { toast } from "react-toastify";
+import { useNavigate, useSearchParams } from "react-router";
+import { v4 as uuidv4 } from "uuid";
 
 const inputs = [
   {
@@ -48,12 +50,26 @@ const INITUSER = {
   confirmPassword: "",
   option1: false,
   option2: false,
+  language: "",
 };
 
 function Register() {
+  const [searchParams] = useSearchParams();
+  const id = searchParams.get("id");
+  const navigate = useNavigate();
   const [userInfo, setuserInfo] = useState(INITUSER);
   const [errs, setErrs] = useState({});
-  console.log(userInfo);
+
+  useEffect(() => {
+    const users = getItemFromStore("users") || [];
+    const editedUser = users?.find((el) => el.id === id);
+    setuserInfo(editedUser);
+
+    return () => {
+      // only runs on unmounting
+      // clean up function
+    }
+  }, [id]);
 
   const handleChange = (e) => {
     const { type, name, value, checked } = e.target;
@@ -96,12 +112,21 @@ function Register() {
 
   const handleClick = () => {
     if (isFormValid()) {
-      const storedUsers = getItemFromStore("users");
-      // let users = [ ...storedUsers ]
-      let users = storedUsers.length > 0 ? storedUsers : [];
-      users.push(userInfo);
-      toLocalStore("users", users);
+      const storedUsers = getItemFromStore("users") || [];
+      if (id) {
+        // edit flow
+        let users = storedUsers.map((el) => (el.id === id ? userInfo : el));
+        toLocalStore("users", users);
+      } else {
+        // let users = [ ...storedUsers ]
+        let users = storedUsers?.length > 0 ? storedUsers : [];
+        userInfo.id = uuidv4();
+        // users.push({ ...userInfo, id: uuidv4() });
+        users.push(userInfo);
+        toLocalStore("users", users);
+      }
       setuserInfo(INITUSER);
+      navigate("/users");
     } else {
       toast.error("Please fill out mandatory fields");
     }
@@ -161,7 +186,7 @@ function Register() {
         name="option1"
         value="Option1"
         onChange={handleChange}
-        checked={userInfo.option1}
+        checked={!!userInfo?.option1}
       />
       <label htmlFor="option1">Option 1</label>
       <br />
@@ -172,7 +197,7 @@ function Register() {
         name="option2"
         value="Option2"
         onChange={handleChange}
-        checked={userInfo.option2}
+        checked={!!userInfo?.option2}
       />
       <label htmlFor="option2">Option 2</label>
       <br />
@@ -184,6 +209,7 @@ function Register() {
         id="html"
         name="language"
         value="html"
+        checked={userInfo?.language === "html"}
         onChange={handleChange}
       />
       <label htmlFor="html">HTML</label>
@@ -193,6 +219,7 @@ function Register() {
         id="css"
         name="language"
         value="css"
+        checked={userInfo?.language === "css"}
         onChange={handleChange}
       />
       <label htmlFor="css">CSS</label>
@@ -202,6 +229,7 @@ function Register() {
         id="javascript"
         name="language"
         value="javascript"
+        checked={userInfo?.language === "javascript"}
         onChange={handleChange}
       />
       <label htmlFor="javascript">JavaScript</label>

@@ -6,5 +6,5 @@ export const toLocalStore = (key, data) => {
 };
 
 export const getItemFromStore = (key) => {
-  return JSON.parse(localStorage.getItem(key) || "");
+  return JSON.parse(localStorage.getItem(key));
 };

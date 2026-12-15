@@ -10,6 +10,7 @@ import Register from "../../modules/register";
 import Blogs from "../../modules/blog";
 import Layout from "../layout";
 import BlogDetails from "../../modules/blog/blogDetails";
+import Users from "../../modules/users";
 
 function Routing() {
   const router = createBrowserRouter([
@@ -20,6 +21,7 @@ function Routing() {
         { path: "/", element: <Home /> },
         { path: "/blogs", element: <Blogs /> },
         { path: "/blogDetails/:id", element: <BlogDetails /> },
+        { path: "/users", element: <Users /> },
       ],
     },
     { path: "/register", element: <Register /> },
