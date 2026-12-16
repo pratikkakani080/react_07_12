@@ -40,11 +40,25 @@
 
 ### Codewars practicing
 
+### Calculator
+
+### To do list
+
+- add, update, delete, read
+
+### Kanban board
+
+- create task (initial to do)
+- to do, inprogress, completed, testing
+- four column
+- ability to move ticket back and forth
+
 ### Prepare a website (Ecom, Restaurant, Informative web)
 
-#### Create common component for everything possible
+- Create common component for everything possible
 
 #### Create a sign up and sign in form
+
 - create data with form
 - read data with table or card or any ui
 - update data with form
@@ -53,3 +67,5 @@
 - form validation
 - navigation back and forth
 - data storage (browser storage)
+
+### Portfolio
