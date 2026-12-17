@@ -6,6 +6,15 @@
 
 ### Props / Properties
 
+- Props - to pass data from parent to children (top to bottom)
+- prop drilling (to pass data from top parent component to down most child component)
+- Global state management
+
+##### if we want to pass data from children to parent (bottom to top)
+
+    - Callback function
+    - state uplifting
+
 ### Common Components
 
 ### Hooks (Functions - React side developed)
@@ -28,7 +37,7 @@
 
 - useState - temporary data holder
 - useEffect - to handle side effect
-- useContext
+- useContext - to handle global state management
 
 ##### react router hooks
 
